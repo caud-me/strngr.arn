@@ -62,6 +62,14 @@
       path: 'blog/tride/index.html',
       inNav: false,
       inFooter: false
+    },
+    {
+      id: 'whyr-gsheets',
+      parentId: 'home',
+      label: 'whyr-gsheets',
+      path: 'blog/whyr-gsheets/index.html',
+      inNav: false,
+      inFooter: false
     }
   ];
 

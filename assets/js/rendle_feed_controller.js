@@ -3,7 +3,7 @@
   const SPOTLIGHT_SELECTOR = '[data-spotlight-post]';
   const LATEST_SELECTOR = '[data-latest-releases]';
   const RELATED_SELECTOR = '[data-related-posts]';
-  const MAX_LATEST_RELEASES = 4;
+  const MAX_LATEST_RELEASES = 6;
   const MAX_RELATED_POSTS = 3;
 
   // params: none

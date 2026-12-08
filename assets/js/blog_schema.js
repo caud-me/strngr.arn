@@ -14,7 +14,7 @@
       series: 'instruct',
       date: '2026-12-08',
       dateLabel: 'December 8, 2026',
-      readTime: '12 min read',
+      readTime: '15 min read',
       href: 'blog/instruct-4/index.html',
       featured: true,
       priority: 1
@@ -66,6 +66,22 @@
       href: 'blog/tride/index.html',
       featured: true,
       priority: 4
+    },
+    {
+      id: 'whyr-gsheets',
+      shortLabel: 'whyr-gsheets',
+      title: 'whyr-gsheets: a minimalist design system for google sheets',
+      subtitle: 'fraunces earth tones, 9-color item cycles, column-role mapping, and sheet protection gates.',
+      spotlightTitle: 'whyr-gsheets',
+      spotlightSubtitle: 'fraunces earth tones, 9-color item cycles, column-role mapping, and sheet protection gates.',
+      kind: 'Working Paper',
+      series: 'instruct',
+      date: '2026-12-08',
+      dateLabel: 'December 8, 2026',
+      readTime: '11 min read',
+      href: 'blog/whyr-gsheets/index.html',
+      featured: true,
+      priority: 5
     }
   ];
 

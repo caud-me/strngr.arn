@@ -16,7 +16,7 @@
       <div class="article-wrapper">
         <p class="meta-mono">Working Paper · Ongoing Research</p>
         <h1 class="article-title">instruct-4: turning a bloated prompt into a modular agent router</h1>
-        <p class="meta-mono">December 8, 2026 · 12 min read</p>
+        <p class="meta-mono">December 8, 2026 · 15 min read</p>
 
         <div class="article-hero-media">
           <img src="../../assets/img/blog-instruct-4.jpg" alt="abstract monochrome modular router wireframe">
@@ -60,6 +60,26 @@
             </p>
             <p>
               at the end of a session, <code>/learn-from-this-project</code> scans the conversation for friction, deferred follow-ups, and skill gaps. i can stage rules inside <code>## temporary rules</code> for immediate testing or apply direct edits to the core router and <code>SKILL.md</code>, then sync updated <code>brain/</code> files back to the planner language model via <code>/agent-browse</code>.
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>inside /core-developer-skill</h2>
+            <p>
+              <code>/core-developer-skill</code> holds the engineering discipline that used to bloat the main prompt. whenever a task involves writing, debugging, or styling code, it enforces a structured Stage 2 breakdown (technical requirements, acceptance checks, excluded patterns, and a milestone roadmap) before any code is written.
+            </p>
+            <p>
+              at the code level, it switches ceilings based on context—locking academic builds strictly to confirmed lecture syntax while allowing standard language features in personal builds unless a new dependency or schema change requires a pause. every generated function follows atomic baby-step unwinding (banning method chaining and nested calls), top-of-file tunable constants, dangling <code>// params:</code> annotations, and strictly lowercase zero-apostrophe comments written with base-form verbs. for edits, it uses turn-scoped <code>&lt;patch-n&gt;</code> blocks and treats existing UI component kits as frozen presets.
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>inside /learn-from-this-project</h2>
+            <p>
+              <code>/learn-from-this-project</code> is the close-out retro harvester that keeps the system from repeating mistakes. when invoked at the end of a session, it bypasses normal intake pauses and scans the conversation for four signals: user corrections or friction, deferred tasks, project-specific constraints, and reusable skill gaps.
+            </p>
+            <p>
+              each extracted item is stripped of one-off noise and routed to exactly one destination—<code>brain/deferred.md</code> for parked work, <code>brain/project-context.md</code> for project-only rules, <code>## temporary rules</code> for staged overrides, or the matching <code>SKILL.md</code> / core router—then deduplicated against existing rules with status tags (<code>[already on rule]</code>, <code>[updates existing rule]</code>, or <code>[conflicts with rule]</code>). under its read-only zero-autonomy lock, it never edits a single rule file until the user reviews the list and approves the exact writes.
             </p>
           </section>
 

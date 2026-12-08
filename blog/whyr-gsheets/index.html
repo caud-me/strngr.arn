@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>whyr-gsheets: a minimalist design system for google sheets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:SOFT,WONK,opsz,wght@100,1,9..144,300..700&family=Google+Sans+Code:wght@400&family=Inter:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/normalize.css">
+  <link rel="stylesheet" href="../../assets/css/rendle-site.css">
+</head>
+<body data-root="../../" data-page="whyr-gsheets">
+  <main>
+    <article class="article-section">
+      <div class="article-wrapper">
+        <p class="meta-mono">Working Paper · Design System</p>
+        <h1 class="article-title">whyr-gsheets: a minimalist design system for google sheets</h1>
+        <p class="meta-mono">December 8, 2026 · 11 min read</p>
+
+        <div class="article-hero-media">
+          <img src="../../assets/img/blog-whyr-gsheets.jpg" alt="abstract monochrome architectural spreadsheet grid">
+        </div>
+
+        <div class="article-body">
+          <section class="article-body-section">
+            <h2>abstract &amp; why spreadsheets needed a skill</h2>
+            <p>
+              <code>whyr-gsheets</code> (<code>whyr-gsheets-skill</code>) is my minimalist design system and workflow standard for Google Sheets. whenever i build trackers, schedules, rosters, or multi-slot sign-up sheets, default spreadsheets quickly turn into unreadable walls of mismatched fonts, random borders, and accidental edits.
+            </p>
+            <p>
+              instead of restyling every sheet by hand, i codified my exact typography, color cycles, spatial rhythm, column-role mapping, and protection gates into a reusable <code>/skill</code> that applies consistently to any table structure.
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>dual-theme tokens: earth tone &amp; pastel secondary</h2>
+            <p>
+              every sheet defaults to <strong>Fraunces &amp; Earth Tone</strong>—pairing bold <code>Fraunces</code> display banners with <code>Google Sans Code</code> for headers, body cells, and metadata—while keeping an <strong>Unbounded &amp; Colorful</strong> secondary theme ready on request.
+            </p>
+            <div class="article-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>zone</th>
+                    <th>fraunces &amp; earth tone (default)</th>
+                    <th>unbounded &amp; colorful (secondary)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>R1</code> title banner</td>
+                    <td><code>Fraunces</code> 32pt Bold, <code>#3E2723</code> on <code>#EFEBE9</code></td>
+                    <td><code>Unbounded</code> 32pt Bold, <code>#1E293B</code> on <code>#F1F5F9</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>R2</code>–<code>R3</code> metadata</td>
+                    <td><code>Google Sans Code</code> 10pt, <code>#6D4C41</code> on <code>#FAF8F5</code></td>
+                    <td><code>Google Sans Code</code> 10pt, <code>#64748B</code> on <code>#F8FAFC</code></td>
+                  </tr>
+                  <tr>
+                    <td>section banner</td>
+                    <td><code>Fraunces</code> 20pt Bold, <code>42px</code> height, <code>#5D4037</code> bottom</td>
+                    <td><code>Unbounded</code> 20pt Bold, <code>42px</code> height, <code>#475569</code> bottom</td>
+                  </tr>
+                  <tr>
+                    <td>column header bar</td>
+                    <td><code>Google Sans Code</code> 10pt, <code>#FFFFFF</code> on <code>#3E2723</code></td>
+                    <td><code>Google Sans Code</code> 10pt, <code>#FFFFFF</code> on <code>#1E293B</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              for data rows and grouped blocks, items cycle continuously across a 9-color palette—wrapping back to <code>1</code> on item <code>10</code>. the default Earth Tone cycle runs from <code>Espresso</code> (<code>#EFEBE9</code>) through <code>Cocoa</code>, <code>Olive</code>, <code>Sand</code>, <code>Muddy Ochre</code>, <code>Taupe</code>, <code>Sage</code>, <code>Umber</code>, and <code>Chestnut</code> (<code>#F0E6DF</code>), while the secondary cycle maps to nine soft pastel tints.
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>dynamic layout, side summaries, &amp; column roles</h2>
+            <p>
+              rather than hardcoding column letters, <code>whyr-gsheets</code> maps any dataset into six visual roles: <strong>Accent / Identifier</strong>, <strong>Primary Title</strong>, <strong>Hyperlink Action</strong> (short labels like <code>View Guidelines ›</code>), <strong>Secondary Detail</strong> (using line breaks inside one cell before adding extra columns), <strong>Muted Sub-Label</strong>, and <strong>Interactive Input</strong>.
+            </p>
+            <p>
+              grouped tables separate items with <code>14px</code> merged spacers and sections with <code>22px</code> spacers, followed by a <code>32px</code> blank gutter column on the right. whenever totals or counts exist, a <code>115px</code>-per-column Side Summary Block sits directly across the gutter, aligned with the first column header row rather than the taller <code>42px</code> section banner.
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>workflow stop-gates &amp; sheet protection</h2>
+            <p>
+              the skill also enforces strict safety gates: existing text in <code>Rows 1–3</code> is never overwritten without explicit approval, live sheets are audited read-only by default, and structural changes pause for confirmation—keeping collaborative tables clean without breaking formulas or headers.
+            </p>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <section class="site-section">
+      <div class="site-container">
+        <h2 class="section-heading">Related Content</h2>
+        <div class="cards-row" data-related-posts></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../assets/js/site_schema.js"></script>
+  <script src="../../assets/js/graph_bridge.js"></script>
+  <script src="../../assets/js/blog_schema.js"></script>
+  <script src="../../assets/js/rendle_shell_controller.js"></script>
+  <script src="../../assets/js/rendle_feed_controller.js"></script>
+</body>
+</html>
