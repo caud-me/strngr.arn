@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>instruct-3.6.1: hardening a monolithic prompt kernel from 3.5 to 3.6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:SOFT,WONK,opsz,wght@100,1,9..144,300..700&family=Google+Sans+Code:wght@400&family=Inter:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/normalize.css">
+  <link rel="stylesheet" href="../../assets/css/rendle-site.css">
+</head>
+<body data-root="../../" data-page="instruct-3-6-1">
+  <main>
+    <article class="article-section">
+      <div class="article-wrapper">
+        <p class="meta-mono">Working Paper · Architecture Study</p>
+        <h1 class="article-title">instruct-3.6.1: hardening a monolithic prompt kernel from 3.5 to 3.6</h1>
+        <p class="meta-mono">December 8, 2026 · 14 min read</p>
+
+        <div class="article-hero-media">
+          <img src="../../assets/img/blog-instruct-3-6-1.jpg" alt="abstract monochrome 7-layer architectural lattice">
+        </div>
+
+        <div class="article-body">
+          <section class="article-body-section">
+            <h2>abstract &amp; context</h2>
+            <p>
+              <code>instruct-3.6.1</code> sits at a pivotal transition in my prompt-engineering history: it was the final refinement of the pre-router era before <a href="../instruct-4/index.html"><code>instruct-4</code></a>, and it still governs active multi-platform builds like <a href="../tride/index.html"><code>tride</code></a>. while <code>3.6.1</code> looks like a minor point release on paper, inspecting the archived snapshots from <code>3.5</code> through <code>3.6</code> to <code>3.6.1</code> shows how real-world failures shaped every guard.
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>baseline: what instruct-3.5 established</h2>
+            <p>
+              in <code>instruct-3.5</code>, the workspace runtime for agentic models (14,563 bytes, 207 lines) and its notebook twin for language models (13,580 bytes, 194 lines) operated as single-file cognitive kernels. <code>3.5</code> locked down three core invariants:
+            </p>
+            <ul>
+              <li><strong>6-tier priority &amp; chat history isolation</strong>: forced the agent to evaluate syntax rules and rubric constraints strictly from confirmed files in <code>brain/</code> rather than earlier chat turns.</li>
+              <li><strong>constraint conflict interception gate</strong>: required halting before drafting code whenever a user instruction conflicted with a graded rubric or locked rule in <code>brain/my-knowledge.md</code>.</li>
+              <li><strong>two-stage intake &amp; breakdown</strong>: paused on vague commands (Stage 1) and forced a structured activity breakdown with a milestone roadmap (Stage 2) before writing code.</li>
+            </ul>
+            <p>
+              the weakness of <code>3.5</code> was scope entanglement: software engineering patterns, UI guidelines, and academic curriculum ceilings all lived inside the same 207-line file, with no dedicated mechanism to store extracted <code>/learn</code> fixes without editing master prompts.
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>the 3.6 split: dev-skill, backlog.md, &amp; hobby forks</h2>
+            <p>
+              <code>instruct-3.6</code> restructured the architecture around separation of concerns—growing the main runtime to 19,131 bytes (265 lines) while carving out <code>instruct-3.6-dev-skill.md</code> (15,520 bytes, 124 lines) as a standalone software and UI engineering specification.
+            </p>
+            <p>
+              three structural additions defined <code>3.6</code> over <code>3.5</code>:
+            </p>
+            <ul>
+              <li><strong>strict <code>my-knowledge.md</code> scope lock</strong>: banned storing reusable coding standards or CSS patterns in <code>brain/my-knowledge.md</code>, restricting it to project-specific requirements and pickup state.</li>
+              <li><strong><code>brain/backlog.md</code> at priority tier 3</strong>: allowed <code>instruct-learn-3.6</code> hotfixes to take effect immediately inside a project without modifying the core router or <code>SKILL.md</code>.</li>
+              <li><strong>separate <code>-hobby-</code> variants</strong>: because academic lecture ceilings were baked into the core kernel, personal projects required dedicated hobby forks for both the agentic workspace runtime (20,152 bytes) and the notebook language-model runtime (13,765 bytes).</li>
+            </ul>
+            <p>
+              <code>3.6</code> also introduced overwrite safety, mandatory backups before large structural rewrites, shared-template sync tracking, and offline cache warnings (e.g. service workers hiding fresh local edits).
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>3.6.1 vs. 3.6 on 3.5: what changed in the point release</h2>
+            <p>
+              <code>instruct-3.6.1</code> emerged directly after <code>3.6</code> (+459 bytes on the agentic runtime to 19,590 bytes / 269 lines, and +197 bytes on the hobby agent fork to 20,349 bytes / 267 lines) to close two recurring operational bugs that surfaced during UI and Windows CLI builds:
+            </p>
+            <ul>
+              <li><strong>visual-freeze lock</strong>: in <code>3.6</code>, agents still proposed unprompted layout or sizing tweaks after a visual style had already been signed off. <code>3.6.1</code> added an explicit freeze rule keeping approved visual dimensions unchanged unless a layout defect or clipping required a fix.</li>
+              <li><strong>PowerShell <code>UTF-16LE</code> &amp; nested-quote guard</strong>: on Windows, PowerShell’s <code>&gt;</code> redirection writes <code>UTF-16LE</code> with <code>BOM</code>—silently breaking compilers and parsers—while nested quotes inside <code>python -c</code> trigger escaping failures. <code>3.6.1</code> explicitly banned both and required scratch scripts or explicit <code>UTF-8</code> encoding.</li>
+            </ul>
+            <div class="article-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>metric / rule</th>
+                    <th>instruct-3.5</th>
+                    <th>instruct-3.6</th>
+                    <th>instruct-3.6.1</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>agentic kernel size</td>
+                    <td>14,563 bytes (207 lines)</td>
+                    <td>19,131 bytes (265 lines)</td>
+                    <td>19,590 bytes (269 lines)</td>
+                  </tr>
+                  <tr>
+                    <td>hobby agent fork</td>
+                    <td>none (academic only)</td>
+                    <td>20,152 bytes (263 lines)</td>
+                    <td>20,349 bytes (267 lines)</td>
+                  </tr>
+                  <tr>
+                    <td>dev skill separation</td>
+                    <td>embedded in kernel</td>
+                    <td><code>instruct-3.6-dev-skill.md</code> (124 lines)</td>
+                    <td>reuses <code>instruct-3.6-dev-skill.md</code></td>
+                  </tr>
+                  <tr>
+                    <td>session hotfix memory</td>
+                    <td>none (manual core edits)</td>
+                    <td><code>brain/backlog.md</code> (tier 3)</td>
+                    <td><code>brain/backlog.md</code> (tier 3)</td>
+                  </tr>
+                  <tr>
+                    <td>visual-freeze &amp; PowerShell guards</td>
+                    <td><code>UTF-8</code> no-<code>BOM</code> only</td>
+                    <td>overwrite + backup + cache guards</td>
+                    <td>adds visual freeze + bans <code>&gt;</code> &amp; <code>python -c</code> quotes</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="article-body-section">
+            <h2>strengths, maintenance cost, &amp; open legacy</h2>
+            <p>
+              <code>instruct-3.6.1</code> proved remarkably durable for strict, contract-heavy builds like <code>tride</code>, where dozens of municipal ordinances, SQL trigger rules, and offline <code>PWA</code> mirrors had to stay aligned across long multi-session runs. its weakness was maintenance overhead: keeping 7 separate files synchronized whenever a core habit improved eventually pushed me to design the 4-file router in <a href="../instruct-4/index.html"><code>instruct-4</code></a>. even so, <code>3.6.1</code> remains active in production on existing builds that have not yet been migrated.
+            </p>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <section class="site-section">
+      <div class="site-container">
+        <h2 class="section-heading">Related Content</h2>
+        <div class="cards-row" data-related-posts></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../assets/js/site_schema.js"></script>
+  <script src="../../assets/js/graph_bridge.js"></script>
+  <script src="../../assets/js/blog_schema.js"></script>
+  <script src="../../assets/js/rendle_shell_controller.js"></script>
+  <script src="../../assets/js/rendle_feed_controller.js"></script>
+</body>
+</html>

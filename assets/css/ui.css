@@ -1,20 +1,15 @@
-@font-face {
-  font-family: "rsms";
-  src: url(Inter.ttf);
+:root {
+  --ui-background: hsl(28, 28%, 93%);
+  --ui-content: hsl(28, 28%, 8%);
+  --ui-neutral: hsl(28, 28%, 50%);
+  --ui-card: hsl(28, 28%, 86%);
 }
 
-:root {
-  --ui-background: #ededed;
-  --ui-content: #151515;
-  --ui-neutral: #808080;
-  --ui-card: #dbdbdb;
-}
- 
 .dark {
-  --ui-background: #000000;
-  --ui-content: #ededed;
-  --ui-neutral: #808080;
-  --ui-card: #151515;
+  --ui-background: hsl(28, 28%, 0%);
+  --ui-content: hsl(28, 28%, 93%);
+  --ui-neutral: hsl(28, 28%, 50%);
+  --ui-card: hsl(28, 28%, 8%);
 }
 
 html * {
@@ -28,11 +23,14 @@ html {
   background-color: var(--ui-background);
 }
 
-main > section > .section-wrapper {
-  padding: 1rem;
-  max-width: 1080px;
-  margin: 0 auto;
+main {
+  width: min(100% - 2rem, 68rem);
+  margin-inline: auto;
+}
 
+main > section > .section-wrapper {
+  padding-block: 1rem;
+  width: 100%;
   min-height: 90vh;
   display: flex;
   flex-direction: column;
@@ -58,23 +56,44 @@ span.grey {
 /* .section-wrapper */
 
 .section-wrapper * {
-  font-family: "rsms", serif;
+  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-variation-settings: "SOFT" 100;
   color: var(--ui-content);
 }
 
+.section-wrapper h1,
+.section-wrapper h2,
+.section-wrapper h3 {
+  letter-spacing: -0.04em;
+}
+
 .section-wrapper h1 {
-  letter-spacing: -0.07em;
-  font-size: clamp(3rem, 5vw, 4rem);
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 700;
+  font-variation-settings: "SOFT" 100, "wght" 700;
 }
 
 .section-wrapper h2 {
-  letter-spacing: -0.06em;
-  font-size: 3rem;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100, "wght" 600;
 }
 
 .section-wrapper h3 {
-  letter-spacing: -0.04em;
-  font-size: 2rem;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100, "wght" 600;
+}
+
+.section-wrapper p {
+  font-weight: 400;
+  font-variation-settings: "SOFT" 100, "wght" 400;
+}
+
+.section-wrapper span.grey,
+.section-wrapper small {
+  font-weight: 400;
+  font-variation-settings: "SOFT" 100, "wght" 400;
 }
 
 /* .card */
@@ -107,7 +126,7 @@ span.grey {
 
 .card > h3, .card2 > h3 {
   letter-spacing: -0.04em;
-  font-size: 2rem;
+  font-size: clamp(1.35rem, 3vw, 2rem);
 }
 
 .card > a, .card2 > a {
@@ -122,7 +141,7 @@ span.grey {
 
 .grid-xs {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
   gap: 2rem;
 }
 
@@ -130,36 +149,20 @@ span.grey {
 
 .grid-s {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: 2rem;
 }
 
 .grid-m {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: 2rem;
 }
 
 /* media queries */
 
-@media (max-width: 1200px) {
-  .grid-xs {
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-  }
-  .grid-s {
-    grid-template-columns: 1fr 1fr;
-  }
-  .grid-m {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 480px) {
-  .grid-xs {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
   .grid-s, .grid-m {
-    grid-template-columns: 1fr;
     gap: 1rem;
   }
 }

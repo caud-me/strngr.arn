@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>instruct-4: turning a bloated prompt into a modular agent router</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:SOFT,WONK,opsz,wght@100,1,9..144,300..700&family=Google+Sans+Code:wght@400&family=Inter:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/normalize.css">
+  <link rel="stylesheet" href="../../assets/css/rendle-site.css">
+</head>
+<body data-root="../../" data-page="instruct-4">
+  <main>
+    <article class="article-section">
+      <div class="article-wrapper">
+        <p class="meta-mono">Working Paper · Ongoing Research</p>
+        <h1 class="article-title">instruct-4: turning a bloated prompt into a modular agent router</h1>
+        <p class="meta-mono">December 8, 2026 · 12 min read</p>
+
+        <div class="article-hero-media">
+          <img src="../../assets/img/blog-instruct-4.jpg" alt="abstract monochrome modular router wireframe">
+        </div>
+
+        <div class="article-body">
+          <section class="article-body-section">
+            <h2>abstract &amp; design shift</h2>
+            <p>
+              <code>instruct-4</code> is my ongoing rewrite of the <code>instruct</code> prompt-governance architecture. whereas earlier iterations up through <a href="../instruct-3-6-1/index.html"><code>instruct-3.6.1</code></a> packed coding constraints, academic ceilings, and hobby overrides into duplicated 500-line prompt files, <code>instruct-4</code> strips the core down into a slim, domain-agnostic router paired with on-demand <code>/skills</code> and split memory files.
+            </p>
+            <p>
+              like the rest of my systems work, <code>instruct-4</code> is still evolving in live use rather than frozen as a finished standard. every session tests where small models still drift and feeds those misses back into the router.
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>collapsing seven prompt files into four</h2>
+            <p>
+              by <code>3.6.1</code>, maintaining separate academic and hobby forks required 7 distinct prompt files across two runtimes: a notebook planner for language models, a workspace agent for agentic models, hobby forks for each, a shared dev skill, and two retro files. fixing a single rule meant mirroring edits manually across academic and hobby copies.
+            </p>
+            <p>
+              <code>instruct-4</code> drops the separate hobby forks and collapses the core into 4 files: a local workspace router for agentic models, a planner router for language models, <code>core-developer-skill/SKILL.md</code> (merging <code>code-core</code> and <code>3.6-dev-skill</code>), and <code>learn-from-this-project/SKILL.md</code>. academic vs. personal mode now switches automatically by reading <code>brain/project-context.md</code>.
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>on-demand skills &amp; progressive discovery</h2>
+            <p>
+              in <code>instruct-4</code>, the core router owns only universal invariants: priority order, constraint conflict interception, zero-autonomy file/browser locks, response modes (<code>mode a1</code> through <code>mode c</code>), and one-milestone-at-a-time pacing.
+            </p>
+            <p>
+              heavy domain rules live outside the kernel in modular <code>/skills</code>. during step 1 intake, the router scans only each skill’s <code>YAML</code> frontmatter (<code>name</code> and <code>description</code>) and asks before loading the full file. coding turns load <code>/core-developer-skill</code> (baby-step unwinding, strict lowercase comments, <code>&lt;patch-n&gt;</code> partial edits, and UI presets), while non-coding turns—spreadsheet checks, browser audits, or quick yes/no questions—skip coding rules completely.
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>memory separation &amp; two-speed retro loop</h2>
+            <p>
+              in <code>3.6.1</code>, parked tasks and active hotfixes lived together inside <code>brain/backlog.md</code>. <code>instruct-4</code> splits those two concerns cleanly: <code>brain/project-context.md</code> holds active tech stack, file maps, milestone state, and an optional <code>## temporary rules</code> section, while <code>brain/deferred.md</code> holds parked <code>- [ ]</code> items surfaced strictly at close-out.
+            </p>
+            <p>
+              at the end of a session, <code>/learn-from-this-project</code> scans the conversation for friction, deferred follow-ups, and skill gaps. i can stage rules inside <code>## temporary rules</code> for immediate testing or apply direct edits to the core router and <code>SKILL.md</code>, then sync updated <code>brain/</code> files back to the planner language model via <code>/agent-browse</code>.
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>early benchmarks &amp; open patches</h2>
+            <div class="article-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>area</th>
+                    <th>instruct-3.6.1</th>
+                    <th>instruct-4</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>core file count</td>
+                    <td>7 files (with <code>-hobby-</code> forks)</td>
+                    <td>4 files (auto-mode via <code>project-context.md</code>)</td>
+                  </tr>
+                  <tr>
+                    <td>domain rules</td>
+                    <td>statically loaded per turn</td>
+                    <td>on-demand <code>YAML</code> frontmatter discovery</td>
+                  </tr>
+                  <tr>
+                    <td>memory split</td>
+                    <td><code>my-knowledge.md</code> + <code>backlog.md</code></td>
+                    <td><code>project-context.md</code> + <code>deferred.md</code></td>
+                  </tr>
+                  <tr>
+                    <td>smaller language models</td>
+                    <td>30% brevity (13 over-20-word misses)</td>
+                    <td>70% brevity (1 over-20-word miss)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              side-by-side tests on smaller language models jumped from 30% to 70% on brevity and style, passed <code>mode a1</code> fast-path checks, and produced cleaner <code>&lt;patch-1&gt;</code> edits. even so, live sessions keep uncovering edge cases—such as holding <code>brain/project-context.md</code> sync proposals until final close-out and embedding explicit tone and first-person rules inside external handoff prompts—showing that <code>instruct-4</code> remains an active, iterative system.
+            </p>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <section class="site-section">
+      <div class="site-container">
+        <h2 class="section-heading">Related Content</h2>
+        <div class="cards-row" data-related-posts></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../assets/js/site_schema.js"></script>
+  <script src="../../assets/js/graph_bridge.js"></script>
+  <script src="../../assets/js/blog_schema.js"></script>
+  <script src="../../assets/js/rendle_shell_controller.js"></script>
+  <script src="../../assets/js/rendle_feed_controller.js"></script>
+</body>
+</html>

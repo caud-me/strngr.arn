@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>rendle: building a modular kinetic typography studio in plain js</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:SOFT,WONK,opsz,wght@100,1,9..144,300..700&family=Google+Sans+Code:wght@400&family=Inter:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/normalize.css">
+  <link rel="stylesheet" href="../../assets/css/rendle-site.css">
+</head>
+<body data-root="../../" data-page="rendle">
+  <main>
+    <article class="article-section">
+      <div class="article-wrapper">
+        <p class="meta-mono">Article</p>
+        <h1 class="article-title">rendle: building a modular kinetic typography studio in plain js</h1>
+        <p class="meta-mono">December 8, 2026 · 5 min read</p>
+
+        <div class="article-hero-media">
+          <img src="../../assets/img/blog-rendle.jpg" alt="abstract monochrome kinetic wave and bayer dither mesh">
+        </div>
+
+        <div class="article-body">
+          <section class="article-body-section">
+            <h2>why i built rendle without a bundler</h2>
+            <p>
+              <code>rendle</code> is my procedural kinetic typography studio built in plain <code>HTML</code>, <code>CSS</code>, and <code>JS</code> with <code>GSAP 3.12.5</code> and <code>CustomEase</code>. i wanted a tool where i could drop in moving type, lock seeds, dither every frame, and export video right in the browser without setting up a build step.
+            </p>
+            <p>
+              the app loads 14 classic scripts in a strict order so every module shares globals cleanly. to keep the workspace focused, the chrome stays strictly monochrome (<code>#121212</code> through <code>#efefef</code>), leaving all vibrant color strictly inside stage patches and dither layers.
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>plugin host, seeded randomness, and real-time pixels</h2>
+            <p>
+              instead of hardcoding one animation loop into the shell, i built <code>window.RendleHost</code> (<code>m6-module-host.js</code>) so visual engines plug in as standalone modules. <code>MF-01</code> (<code>Kinetic Strip</code>) registers 49 parameters into <code>window.RendleRegistry</code>, and <code>RendleHost</code> validates each module before showing it in the drawer.
+            </p>
+            <p>
+              every motion loop and timer runs through <code>GSAP</code> timelines, <code>gsap.delayedCall</code>, or <code>gsap.ticker</code>—never <code>setInterval</code> or CSS <code>@keyframes</code>. randomness never touches <code>Math.random()</code> either; every seed flows through <code>window.RendleRng</code> (FNV-1a plus Mulberry32) so replaying or exporting a clip looks identical every time.
+            </p>
+            <p>
+              on top of the stage, <code>m3-dither.js</code> runs 2-pass real-time pixel dithering (<code>bayer-4x4</code>, <code>bayer-8x8</code>, <code>atkinson</code>, and <code>floyd-steinberg</code>), <code>m5-texture.js</code> pre-bakes 256x256 procedural tiles, and <code>m4-dropout.js</code> handles async per-token redaction.
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>keyframe dock and client-side video export</h2>
+            <p>
+              the bottom keyframe dock (<code>m3-keyframes.js</code>) boots completely empty with a centered drop hint and a blank inspector until i add a module. each 156px keyframe card holds a layer-ready snapshot with an 18x18 circular <code>SVG</code> timer and channel locks so tweaking one parameter never scrambles the rest.
+            </p>
+            <p>
+              when a sequence is ready, <code>m5-export.js</code> composites the rasterized stage through <code>RendleHost.rasterizeActive</code> into <code>captureStream</code> and <code>MediaRecorder</code> for client-side <code>.mp4</code> or <code>.webm</code> export, alongside full <code>.json</code> project save and import.
+            </p>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <section class="site-section">
+      <div class="site-container">
+        <h2 class="section-heading">Related Content</h2>
+        <div class="cards-row" data-related-posts></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../assets/js/site_schema.js"></script>
+  <script src="../../assets/js/graph_bridge.js"></script>
+  <script src="../../assets/js/blog_schema.js"></script>
+  <script src="../../assets/js/rendle_shell_controller.js"></script>
+  <script src="../../assets/js/rendle_feed_controller.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+.bg-asset[data-bg-asset="1"] {
+  background-image: url(../img/asset_1.jpg);
+
+}
+
+.bg-asset[data-bg-asset="2"] {
+  background-image: url(../img/asset_2.jpg);
+
+}
+
+.bg-asset[data-bg-asset="3"] {
+  background-image: url(../img/asset_3.jpg);
+
+}
+
+.bg-asset[data-bg-asset="4"] {
+  background-image: url(../img/asset_4.jpg);
+
+}
+
+.bg-asset[data-bg-asset="5"] {
+  background-image: url(../img/asset_5.jfif);
+
+}
+
+.bg-asset[data-bg-asset="6"] {
+  background-image: url(../img/superhuman_hjpg.jpg);
+}
+
+.bg-asset[data-bg-asset="7"] {
+  background-image: url(../img/asset_5.jpg);
+}
+
+.bg-asset[data-bg-asset="8"] {
+  background-image: url(../img/asset_8.jpg);
+
+}
+
+.bg-asset[data-bg-asset="9"] {
+  background-image: url(../img/asset_9.jpg);
+}
+
+.bg-asset[data-bg-asset="10"] {
+  background-image: url(../img/asset_10.jfif);
+
+}
+
+.bg-asset[data-bg-asset="a1"] {
+  background-image: url(../img/as-1.jpg);
+}
+
+.bg-asset[data-bg-asset="a2"] {
+  background-image: url(../img/as-2.jpg);
+}
+
+.bg-asset[data-bg-asset="a3"] {
+  background-image: url(../img/as-3.jpg);
+}

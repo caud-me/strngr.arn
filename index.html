@@ -3,67 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>@strngr.arn</title>
-  <link rel="stylesheet" href="ui.css">
-  <link rel="stylesheet" href="ui-bg-asset.css">
+  <title>rendle.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:SOFT,WONK,opsz,wght@100,1,9..144,300..700&family=Google+Sans+Code:wght@400&family=Inter:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="assets/css/normalize.css">
+  <link rel="stylesheet" href="assets/css/rendle-site.css">
 </head>
-<body data-level="main">
-  <main role="main" aria-label="main page">
-    <section>
-      <div class="section-wrapper">
-        <h1>for the lack of<br>a better headline</h1>
+<body data-root="" data-page="home">
+  <main>
+    <section class="site-section">
+      <div class="hero-grid">
+        <h1 class="hero-title">
+          just <a href="#latest-releases">notes</a>, builds, and
+          <a href="#contact">pings</a> from
+          arron.
+        </h1>
+        <p class="hero-lead">
+          cs freshman breaking things, fixing them at 2am, and writing down what actually worked.
+        </p>
       </div>
     </section>
 
-    <section>
-      <div class="section-wrapper">
-        <h2>about me</h2>
-        <div class="grid-m">
-          <p>
-            my name is arron, a creative dev who likes building things that make sense and feel real.
-            i’m currently a freshman studying computer science in university of nueva caceres
-          </p>
-          <p>
-            i’m not trying to be the best. i just want to make stuff that’s honest, useful, and sometimes a little soft.
-            everything here is part of that.
-          </p>
-        </div>
-      </div>
-    </section>
+    <section class="spotlight-card" data-spotlight-post></section>
 
-    <section>
-      <div class="section-wrapper">
-        <h2>what i do</h2>
-        <p>heres everything of me wrapped up in three areas, feel free to check each of them to know more about what i'm capable of.</p>
-        <div class="grid-s">
-          <div class="card dark bg-asset" data-bg-asset="2">
-            <h3>build apps</h3>
-            <p>that are simple yet functional, like attendify and superhuman.</p>
-            <a href="/strngr.arn/projects/#personal-projects">see projects ↗</a>
-          </div>
-          <div class="card dark bg-asset" data-bg-asset="3">
-            <h3>creative director</h3>
-            <p>i do filming, editing, photography, graphic and motion designs, and brand mockups.</p>
-            <a href="/strngr.arn/projects/#creative-director">see projects ↗</a>
-          </div>
-          <div class="card dark bg-asset" data-bg-asset="5">
-            <h3>make music</h3>
-            <p>soft sounds, raw loops, fragments of thought turned into emotion</p>
-            <a href="/strngr.arn/music/">see music ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="dark bg-asset" data-bg-asset="1">
-      <div class="section-wrapper">
-        <h2>say hi</h2>
-        <p>you can DM me on <a href="https://instagram.com/strngr.arn" target="_blank" rel="noopener">@strngr.arn</a> or email if that’s more your thing. i’m always open to chill collabs, convos, or just saying hey.</p>
+    <section class="site-section" id="latest-releases">
+      <div class="site-container">
+        <h2 class="section-heading">Latest Releases</h2>
+        <div class="cards-row" data-latest-releases></div>
       </div>
     </section>
   </main>
 
-  <script type="module" src="render-nav.js"></script>
-  <script type="module" src="render-footer.js"></script>
+  <script src="assets/js/site_schema.js"></script>
+  <script src="assets/js/graph_bridge.js"></script>
+  <script src="assets/js/blog_schema.js"></script>
+  <script src="assets/js/rendle_shell_controller.js"></script>
+  <script src="assets/js/rendle_feed_controller.js"></script>
+  <script src="assets/js/perlin_noise.js"></script>
+  <script src="assets/js/rendle_spotlight_fx.js"></script>
 </body>
 </html>

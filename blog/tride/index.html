@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>tride: modeling a civic tricycle registry across relational databases and offline pwas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:SOFT,WONK,opsz,wght@100,1,9..144,300..700&family=Google+Sans+Code:wght@400&family=Inter:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../../assets/css/normalize.css">
+  <link rel="stylesheet" href="../../assets/css/rendle-site.css">
+</head>
+<body data-root="../../" data-page="tride">
+  <main>
+    <article class="article-section">
+      <div class="article-wrapper">
+        <p class="meta-mono">Working Paper · Ongoing Research</p>
+        <h1 class="article-title">tride: modeling a civic tricycle registry across relational databases and offline pwas</h1>
+        <p class="meta-mono">December 8, 2026 · 16 min read</p>
+
+        <div class="article-hero-media">
+          <img src="../../assets/img/blog-tride.jpg" alt="abstract monochrome 6-node relational mesh wireframe">
+        </div>
+
+        <div class="article-body">
+          <section class="article-body-section">
+            <h2>abstract &amp; problem statement</h2>
+            <p>
+              <code>tride</code> is my ongoing systems and database research project modeling the tricycle transport network of Naga City. what began as a classroom <code>Java</code> CLI and <code>JavaFX</code> exercise (<code>tride-cli</code> and <code>version-javafx</code>) gradually exposed a much harder engineering problem: civic transport associations do not operate like generic inventory apps. every driver, operator, unit, shift, and elected officer sits inside overlapping municipal ordinances, federation bylaws, and national data-privacy mandates.
+            </p>
+            <p>
+              the project is still actively evolving and is far from finished. right now, <code>tride</code> spans two working Phase 1 prototypes—a <code>MySQL 8.4</code> web application (<code>dbms1_tride</code>) and a 1:1 browser-only offline Progressive Web App mirror (<code>tride-local</code>)—while Phase 2 transactional ledgers, external regulatory integration, and real-world association rollout remain open research and engineering work.
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>field observations: the five-level governance chain</h2>
+            <p>
+              before designing tables or interfaces, i had to map the actual institutional hierarchy verified through interviews and city documents. Naga City’s tricycle sector follows a five-level operational chain:
+            </p>
+            <ul>
+              <li><strong>level 1 — Local Government Unit (<code>LGU</code>)</strong>: the <code>Sangguniang Panlungsod</code> (city council) enacts transport ordinances and oversees the Trimobile Task Force (<code>TTF</code>), while the city mayor grants 3-year <code>TODA</code> accreditations upon <code>NCUTMC</code> and <code>CPDO</code> recommendation (Ordinance No. <code>2026-113</code>; <code>SP</code> Resolution No. <code>2026-601</code>).</li>
+              <li><strong>level 2 — Public Safety Office (<code>PSO</code>)</strong>: issues <code>PSO</code> driver IDs, enforces traffic penalties alongside <code>PNP-TEU</code>, and retains permanent city-wide violation records.</li>
+              <li><strong>level 3 — the federation (<code>NCFETODA INC.</code>)</strong>: the umbrella coordinating NGO bridging local associations with the <code>PSO</code> and <code>LGU</code>. only standing <code>TODA</code> presidents from compliant associations can run for elected federation seats, whereas the federation secretary is appointed under bylaws to handle paperwork directly.</li>
+              <li><strong>level 4 — <code>TODA</code> presidents &amp; boards</strong>: roughly 38 growing <code>SEC</code>-registered associations across urban zones and upland barangays (such as Pacol and Cararayan), each electing a 7-seat officer board strictly from its own registered members.</li>
+              <li><strong>level 5 — drivers &amp; operators</strong>: human members operating within a city-wide cap of 1,500 regular franchised tricycle units, spanning single-unit owner-drivers, multi-unit operators, and reliever (<em>relyebo</em>) shift drivers.</li>
+            </ul>
+            <p>
+              in practice, legacy record-keeping across these five tiers relied on physical paper logbooks and application forms inside each <code>TODA</code>, Microsoft Excel spreadsheets maintained by the appointed federation secretary, physical <code>USB</code> flash drives handed back to officers, monthly alignment meetings on the 26th at <code>9:00 AM</code>, and Facebook Messenger threads for distant upland routes. moving from that fragile manual loop to a relational model without breaking local workflows is the central research challenge of <code>tride</code>.
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>scope boundaries: phase 1 registry vs. deferred phase 2</h2>
+            <p>
+              a recurring failure mode in early drafts was attempting to cram every civic workflow into one monolithic schema. to keep the foundational entity-relationship model clean, i divided the system into an active <code>DBMS 1</code> master registry and an explicitly deferred <code>DBMS 2</code> transactional layer.
+            </p>
+            <p>
+              <code>DBMS 1</code> governs master entities, shift assignments, officer terms, and permit/accreditation expiry dates. everything involving ongoing financial or disciplinary ledgers—specifically <code>TODA_DUES</code> (local <em>butaw</em> collections of <code>₱10</code>–<code>₱50+</code> plus the <code>₱150</code>/month per-<code>TODA</code> federation fee), <code>TODA_VIOLATION</code> and <code>PSO</code> ticketing histories, <code>FRANCHISE_RENEWAL</code> audit logs (since renewals currently overwrite prior expiry dates as fresh applications), and live <code>LOCAL_GOVERNMENT_UNIT</code> approval queues—is documented and held for <code>DBMS 2</code>.
+            </p>
+            <p>
+              two adjacent transport groups are also permanently excluded from the current scope so the <code>MEMBER</code> entity remains strictly human-only: <code>FETODA</code> e-trikes (100+ units) and transport cooperatives such as <code>PUMPCO</code>, where franchises belong to a juridical cooperative entity rather than an individual operator.
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>relational schema &amp; 3nf data dictionary</h2>
+            <p>
+              the active Phase 1 baseline normalizes the master registry into six Third Normal Form (<code>3NF</code>) tables. every table uses explicit surrogate primary keys alongside unique natural or municipal identifiers (such as <code>Body_Number</code> placards like <code>013-STF</code> and <code>037-STF</code>):
+            </p>
+            <div class="article-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>table</th>
+                    <th>primary &amp; unique keys</th>
+                    <th>foreign keys &amp; cardinality</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>FEDERATION</code></td>
+                    <td><code>Federation_ID</code> (PK), <code>Federation_Name</code> (UQ), <code>Accreditation_Number</code> (UQ)</td>
+                    <td><code>Secretary_Member_ID</code> -&gt; <code>MEMBER</code> (<code>1:0..1</code>, nullable, <code>ON DELETE SET NULL</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>TODA_ASSOCIATION</code></td>
+                    <td><code>TODA_ID</code> (PK), <code>TODA_Name</code> (UQ), <code>SEC_Reg_Number</code> (UQ)</td>
+                    <td><code>Federation_ID</code> -&gt; <code>FEDERATION</code> (<code>M:0..1</code>, <code>ON DELETE SET NULL</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>MEMBER</code></td>
+                    <td><code>Member_ID</code> (PK), <code>Contact_Number</code> (UQ), nullable <code>License_Number</code> (UQ), <code>PSO_ID_Number</code> (UQ), <code>BLS_Cert_ID</code> (UQ)</td>
+                    <td><code>TODA_ID</code> -&gt; <code>TODA_ASSOCIATION</code> (<code>M:1</code>, <code>NOT NULL</code>, <code>ON DELETE RESTRICT</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>TRICYCLE</code></td>
+                    <td><code>Tricycle_ID</code> (PK), <code>Body_Number</code> (UQ), <code>Franchise_Number</code> (UQ), <code>Chassis_Number</code> (UQ), <code>Plate_Number</code> (UQ)</td>
+                    <td><code>Owner_Member_ID</code> -&gt; <code>MEMBER</code> (<code>M:1</code>, <code>NOT NULL</code>, <code>ON DELETE RESTRICT</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>DRIVER_ASSIGNMENT</code></td>
+                    <td><code>Assignment_ID</code> (PK); <code>Driver_Role</code> ENUM (<code>Primary</code>, <code>Alternate</code>)</td>
+                    <td><code>Member_ID</code> -&gt; <code>MEMBER</code> and <code>Tricycle_ID</code> -&gt; <code>TRICYCLE</code> (<code>ON DELETE CASCADE</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>OFFICER_TERM</code></td>
+                    <td><code>Term_ID</code> (PK); 7 <code>SEC</code> board positions; <code>Term_End &gt;= Term_Start</code></td>
+                    <td><code>Member_ID</code> -&gt; <code>MEMBER</code> (<code>ON DELETE CASCADE</code>), <code>TODA_ID</code> -&gt; <code>TODA_ASSOCIATION</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="article-body-section">
+            <h2>statutory ordinances, trigger invariants, &amp; ra 10173</h2>
+            <p>
+              a core thesis of <code>tride</code> is that municipal rules cannot be treated as optional UI hints—they must hold at the database layer regardless of which client touches the data. in <code>dbms1_tride</code>, triggers and check constraints enforce four primary legal rules:
+            </p>
+            <ul>
+              <li><strong>operator ownership cap (Ordinance No. <code>1998-003</code> Sec. 116)</strong>: an individual operator may own at most five franchised units (<code>OWNS 1</code> to <code>0..5</code>, <code>MAX_OWNED_TRICYCLES = 5</code>). database triggers (<code>trg_tricycle_owner_cap_*</code>) block both direct inserts and ownership transfers that exceed five units.</li>
+              <li><strong>shift &amp; <em>relyebo</em> licensing (Ordinances No. <code>1998-021</code> &amp; <code>2026-113</code>)</strong>: a unit may carry at most one active <code>Primary</code> driver alongside unlimited <code>Alternate</code> (<em>relyebo</em>) drivers, but every assigned driver must hold a non-null <code>License_Number</code>, and clearing a driver’s license while shift records exist is blocked (<code>trg_driver_assignment_license_*</code>).</li>
+              <li><strong>single-<code>TODA</code> &amp; same-<code>TODA</code> officer lock</strong>: every member belongs to strictly one <code>TODA_ID</code>, and <code>trg_officer_term_same_toda_*</code> guarantees that any elected board officer belongs to that exact same association.</li>
+              <li><strong><code>RA 10173</code> privacy &amp; hard deletion (<em>burado na yan</em>)</strong>: under the Data Privacy Act of 2012, driver license numbers, unit details, and franchise application forms stay restricted to the association and <code>LGU</code>/<code>PSO</code>. when a driver leaves or transfers associations, there is no soft-delete <code>Membership_Status</code> column—their old record is hard-deleted.</li>
+            </ul>
+            <p>
+              hard deletion creates a strict referential puzzle: deleting a <code>MEMBER</code> who still owns franchised <code>TRICYCLE</code> units is blocked by <code>ON DELETE RESTRICT</code> so units are never orphaned. only after owned units are transferred or retired can the member row be deleted, cascading cleanly through <code>DRIVER_ASSIGNMENT</code> and <code>OFFICER_TERM</code> while clearing <code>FEDERATION.Secretary_Member_ID</code> via <code>ON DELETE SET NULL</code>. meanwhile, city-wide fare standards (<code>₱15.00</code> minimum and <code>20%</code> statutory discounts at <code>₱12.00</code> under Ordinance No. <code>2024-002</code>) and color-zone classifications (<code>Red</code>, <code>Blue</code>, <code>Green</code>, <code>Yellow</code>, <code>STF-Blue</code>, <code>STF-White</code>, <code>White</code> alongside Proposed Ordinance No. <code>2026-1077</code>) remain documented as active domain baselines.
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>dual portals, oobe bootstrap, &amp; offline replication</h2>
+            <p>
+              the web interface splits responsibilities across two entry points: the Member App (<code>index.html</code>) for any registered driver or operator to inspect their profile, owned units, and assigned shifts, and the Admin Portal (<code>admin.html</code>) restricted to active <code>OFFICER_TERM</code> holders (<code>CURDATE() BETWEEN Term_Start AND Term_End</code>) and the appointed <code>Federation Secretary</code>. role permissions mirror real authority: the federation secretary manages all six tables city-wide, <code>President</code>, <code>Vice President</code>, and <code>Secretary</code> edit within their own <code>TODA</code>, and <code>Treasurer</code>, <code>Auditor</code>, <code>Sgt. at Arms</code>, and <code>Board of Directors</code> receive read-only portal access.
+            </p>
+            <p>
+              for cold-start deployments where both <code>FEDERATION</code> and <code>MEMBER</code> are empty, an Out-of-Box Experience (<code>OOBE</code>) wizard bootstraps the system in four deterministic steps: create the founding federation (<code>Secretary_Member_ID = NULL</code>), create the founding <code>TODA</code>, register the founding member under that <code>TODA</code>, and bind <code>Secretary_Member_ID</code>. for demonstrations, an optional <strong>Load sample data</strong> button populates a verified 5-federation, 5-TODA, 6-member, 5-tricycle dataset (<code>MEM-001</code> through <code>MEM-006</code>).
+            </p>
+            <p>
+              because field officers in upland barangays cannot always rely on a live Node and MySQL server, <code>tride-local</code> replicates the entire 6-table schema, trigger checks, ownership caps, and <code>RA 10173</code> cascade rules inside browser <code>localStorage</code> (<code>tride_local_db_v2</code> and <code>tride_local_notifications_v2</code>) backed by a service worker (<code>sw.js</code>) and modular <code>js/local_*.js</code> controllers.
+            </p>
+          </section>
+
+          <section class="article-body-section">
+            <h2>engineering workflow (instruct-3.6.1) &amp; current open status</h2>
+            <p>
+              across its backend, offline <code>PWA</code> mirror, and frozen <code>JavaFX</code> sibling, <code>tride</code> still operates under my <code>instruct-3.6.1</code> architecture. every verified ordinance, table column, and trigger contract stays locked inside <code>brain/my-knowledge.md</code>, deferred <code>DBMS 2</code> features sit inside <code>brain/backlog.md</code>, and edits follow strict milestone halts, atomic baby-step unwinding, and component kit locks.
+            </p>
+            <p>
+              crucially, <code>tride</code> is still an ongoing project, not a finished product. while the Phase 1 <code>DBMS 1</code> registry and <code>tride-local</code> offline mirror run end-to-end in testing, several major research milestones remain open: implementing Phase 2 transactional tables (<em>butaw</em> dues, renewal logs, and violation records), designing safe read/export bridges for <code>LGU</code> and <code>PSO</code> officers under <code>RA 10173</code>, and validating real-world usability with <code>TODA</code> secretaries outside simulated datasets.
+            </p>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <section class="site-section">
+      <div class="site-container">
+        <h2 class="section-heading">Related Content</h2>
+        <div class="cards-row" data-related-posts></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../assets/js/site_schema.js"></script>
+  <script src="../../assets/js/graph_bridge.js"></script>
+  <script src="../../assets/js/blog_schema.js"></script>
+  <script src="../../assets/js/rendle_shell_controller.js"></script>
+  <script src="../../assets/js/rendle_feed_controller.js"></script>
+</body>
+</html>
